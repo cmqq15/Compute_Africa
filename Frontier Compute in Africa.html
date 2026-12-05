@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frontier Compute in Africa: an interactive guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ee;--surf:#fff;--ink:#14282b;--mut:#58696b;--line:#d9d6cc;--teal:#0e6b73;--teal2:#cfe6e6;--amber:#c77d0a;--red:#a8323e;--grn:#2b7a52;--r:10px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1c;--surf:#152729;--ink:#e8efee;--mut:#9db0b1;--line:#2a4144;--teal:#4cc3cc;--teal2:#18393c;--amber:#f0a935;--red:#ee7480;--grn:#5cc990}}
+:root[data-theme="dark"]{--bg:#0d1a1c;--surf:#152729;--ink:#e8efee;--mut:#9db0b1;--line:#2a4144;--teal:#4cc3cc;--teal2:#18393c;--amber:#f0a935;--red:#ee7480;--grn:#5cc990}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Literata,Georgia,serif}
+h1,h2,h3,.sans{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700}h3{font-size:1.2rem;font-weight:700}
+html{background:var(--bg)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:8px 16px;overflow-x:auto;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;font-size:.95rem}
+nav a:hover,nav a:focus-visible{background:var(--teal2);outline:none}
+nav b{margin-right:10px;white-space:nowrap}
+section{max-width:920px;margin:0 auto;padding:64px 20px 8px}
+.hero{padding-top:56px}
+.lead{font-size:1.2rem;max-width:62ch;color:var(--mut)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.meters{margin:28px 0;display:grid;gap:14px}
+.meter{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;font-family:"Bricolage Grotesque",sans-serif}
+.track{height:26px;background:var(--teal2);border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--teal);transition:width 1.6s ease}
+.fill.zero{background:var(--red)}
+button,.chip{font:inherit;font-family:"Bricolage Grotesque",sans-serif;font-size:.95rem;cursor:pointer;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:8px 14px;border-radius:99px}
+button:hover{border-color:var(--teal)}button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button[aria-pressed="true"],button.on{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.big{font:800 2.2rem "Bricolage Grotesque",sans-serif;color:var(--teal)}
+.note{font-size:.88rem;color:var(--mut)}
+.bar{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;margin:8px 0;font-family:"Bricolage Grotesque",sans-serif;font-size:.95rem}
+.bar .t{height:14px;border-radius:4px;background:var(--teal);transition:width .6s}
+.bar .t.p{background:var(--amber);margin-top:3px}
+.bar small{display:block;color:var(--mut);font-size:.78rem;margin-top:2px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-family:"Bricolage Grotesque",sans-serif;font-size:.92rem}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+td button{border-radius:6px;min-width:46px;padding:6px 4px;font-weight:700;border:0}
+.s0{background:var(--red);color:#fff}.s1{background:var(--amber);color:#111}.s2{background:var(--grn);color:#fff}.sA{background:var(--teal2);color:var(--ink);border:1px dashed var(--mut)!important}.sn{background:transparent;color:var(--mut);cursor:default}
+.scroll{overflow-x:auto}
+details{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font:700 1.05rem "Bricolage Grotesque",sans-serif}
+.q{margin:14px 0}.q button{display:block;width:100%;text-align:left;border-radius:8px;margin:6px 0}
+.ok{border-color:var(--grn)!important}.bad{border-color:var(--red)!important}
+.callout{border-left:5px solid var(--teal);background:var(--teal2);padding:14px 18px;border-radius:0 var(--r) var(--r) 0}
+ul.src{font-size:.85rem;color:var(--mut);columns:2 280px;padding-left:18px}
+footer{max-width:920px;margin:0 auto;padding:40px 20px 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Frontier Compute</b><a href="#concepts">Key ideas</a><a href="#explorer">Country explorer</a><a href="#capacity">Capacity</a><a href="#visibility">Visibility</a><a href="#gap">The gap</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a><a href="#sources">Sources</a><button id="theme" aria-label="Toggle dark mode" style="margin-left:auto">Light/Dark</button></nav>
+
+<section class="hero">
+<p class="note">An interactive guide to the briefing report by Hakuzimana, Amao and Gandhi (evidence cut-off 14 Sept 2026)</p>
+<h1>Africa is building AI infrastructure. Almost no one can see it.</h1>
+<p class="lead">Data centres across ten African countries are growing fast and filling with powerful AI chips. But none of the ten has a legal way to find out how much AI computing power exists inside its borders. This guide explains why that matters, in plain language.</p>
+<div class="meters" aria-label="Capacity versus visibility">
+<div class="meter"><span>Capacity</span><div class="track"><div class="fill" data-w="88"></div></div><span>growing</span></div>
+<div class="meter"><span>Visibility</span><div class="track"><div class="fill zero" data-w="3"></div></div><span>≈ none</span></div>
+</div>
+<p class="note">Illustration only: bar lengths are symbolic, not measured values.</p>
+</section>
+
+<section id="concepts">
+<h2>Key ideas in five minutes</h2>
+<div class="grid">
+<div class="card"><h3>What is “compute”?</h3><p>The raw processing power used to train and run AI. It comes from chips called GPUs, housed in data centres that draw a lot of electricity.</p></div>
+<div class="card"><h3>Why count it?</h3><p>Training a very powerful AI takes huge amounts of compute, so compute is easier to count than the AI itself. The report notes that compute thresholds are a leading idea for overseeing frontier AI.</p></div>
+<div class="card"><h3>Capacity vs. visibility</h3><p><b>Capacity</b> is how much compute exists. <b>Visibility</b> is whether any regulator can see it. The report measures both.</p></div>
+<div class="card"><h3>An everyday analogy</h3><p>Imagine a country where cars are being imported fast, but there is no vehicle registration, no licence plates and no import records. That is where compute oversight stands today.</p></div>
+</div>
+<p class="callout" style="margin-top:18px"><b>The report’s three findings:</b> (1) compute is growing, oversight is not; (2) governance activity exists but targets data and models, not compute; (3) much of the needed data is not public at all, so compute is not just unregulated, it is <i>unmeasured</i>.</p>
+</section>
+
+<section id="explorer">
+<h2>Country explorer</h2>
+<p class="lead">Pick a country to see its data centre power, pipeline and oversight scores.</p>
+<div class="row" id="chips" role="group" aria-label="Choose a country"></div>
+<div class="card" id="panel" aria-live="polite"></div>
+<p class="note">Figures are approximate ranges from public sources compiled in the report. Please verify against the cited primary sources before reuse.</p>
+</section>
+
+<section id="capacity">
+<h2>How much capacity exists?</h2>
+<p>Capacity is measured in megawatts (MW) of data centre IT load, roughly the electrical power used by the computers. A typical small town uses a few MW, so 100 MW is a lot.</p>
+<div class="row"><button id="g1" aria-pressed="true">Five leaders (Part I)</button><button id="g2" aria-pressed="false">Five emerging (Part II)</button></div>
+<p class="leg sans note"><i style="background:var(--teal)"></i>Live now<i style="background:var(--amber)"></i>Pipeline (planned or under construction)</p>
+<div id="bars"></div>
+<p class="note" id="barnote"></p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><div class="big">≈480–520 MW</div>Live load, Part I total. Another ≈460–600 MW is in identifiable pipelines.</div>
+<div class="card"><div class="big">≈3,400–4,000</div>Frontier-class GPUs disclosed as delivered or being installed in Part I. Announced plans could exceed 10,000.</div>
+<div class="card"><div class="big">≈15–25 MW</div>Live load across Part II, with pipeline ≈1,080–1,110 MW, dominated by Morocco’s proposed megaprojects.</div>
+</div>
+<details><summary>Why do the numbers come as ranges?</summary><p>Trackers define “capacity” differently. For South Africa, one tracker lists 640 MW live while a more conservative IT-load figure is ≈350 MW. For Morocco, two sources say 2.8 MW and 35 MW. The report shows ranges instead of picking one.</p></details>
+<details><summary>Can the power grid cope?</summary><p>In Nigeria, only about 40–45% of installed generation is reliably available, and the report says data centre demand could approach 5–10% of reliably available capacity if the pipeline is built. Kenya’s reserve margin is thin (≈2–3%). For South Africa, Egypt and Ethiopia the report offers no precise ratio.</p></details>
+</section>
+
+<section id="visibility">
+<h2>Who can see it? The scorecard</h2>
+<p>Each country is scored on five oversight areas. Tap any score to learn what it means.</p>
+<div class="row" id="legend"></div>
+<div class="card" id="scoreinfo" aria-live="polite">Tap a coloured cell.</div>
+<div class="scroll"><table id="mx"></table></div>
+<p class="note">Blank (—) means not scored in the source. Mauritius’s licensing “0*” refers to binding compute thresholds only. No country scores above 1 on compute visibility.</p>
+<details><summary>What would “seeing compute” actually involve?</summary><p>The report lists what is missing everywhere: registering large GPU clusters, requiring reports on very large training runs, and tracking imports of advanced chips. None of the ten has these in force.</p></details>
+</section>
+
+<section id="gap">
+<h2>The gap, in your hands</h2>
+<p>Move the slider to imagine the announced projects being built. Oversight stays flat unless institutions are created.</p>
+<div class="card">
+<label class="sans" for="sl">Years from now: <b id="yr">0</b></label><br>
+<input id="sl" type="range" min="0" max="4" value="0" style="width:100%">
+<div class="grid" style="margin-top:12px"><div><div class="big" id="gp">≈3,400–4,000</div>GPUs in Part I (scenario)</div><div><div class="big" id="ov">0 of 10</div>countries with a compute-visibility law</div></div>
+<p class="note">Scenario only: the report says Part I stock “could exceed 10,000” in three to four years if announced projects are fully realised. Intermediate values here are simple interpolation, not forecasts.</p>
+</div>
+<p class="callout" style="margin-top:16px"><b>Takeaway:</b> the report argues that implementation of compute rules is constrained more by visibility than by capacity. Power and chips are significant but solvable; the institutions that could see and measure compute are nearly absent.</p>
+</section>
+
+<section id="quiz">
+<h2>Test yourself</h2>
+<div id="quizbox"></div>
+</section>
+
+<section id="glossary">
+<h2>Glossary</h2>
+<details><summary>GPU</summary>A chip originally for graphics, now the main workhorse for AI.</details>
+<details><summary>MW (megawatt)</summary>One million watts, a measure of electrical power.</details>
+<details><summary>Compute threshold</summary>A size limit (e.g. for a training run) above which extra oversight would apply.</details>
+<details><summary>Frontier AI</summary>The most capable AI systems, trained with the largest amounts of compute.</details>
+<details><summary>CERT</summary>A national cyber emergency response team, an example of an adjacent institution that could help.</details>
+<details><summary>Pipeline</summary>Capacity announced or under construction but not yet running. The report notes some are design maxima.</details>
+</section>
+
+<section id="sources">
+<h2>Sources and caveats</h2>
+<p>All facts here come from the report <i>Frontier Compute in Africa</i> (Hakuzimana, Amao and Gandhi, version of 21 October 2026). It states that the underlying CSV dataset was not attached to the formatted copy. Key sources it cites include:</p>
+<ul class="src"><li>DBSA (2025), South Africa’s Digital Infrastructure Investment Study</li><li>DC Atlas (2026), facility-level data centre capacity</li><li>D4D Hub / Xalam Analytics (2025–2026), country market briefings</li><li>KenResearch (2026), Nigeria and Egypt market reports</li><li>ITWeb, TechCentral, MyBroadband (Aug 2026), Digital Parks Africa AI cloud</li><li>ConnectingAfrica (2025); Nvidia &amp; Cassava Technologies (2025)</li><li>NITDA (2024, 2025), Nigeria AI strategy and draft code</li><li>Ecofin Agency (2026), Nigerian power supply</li><li>Lineserve (2026), Kenya data centres</li><li>Platform Africa (2026), Mauritius Telecom GPUs</li><li>International AI Safety Report (2026); Besiroglu et al. (2025)</li><li>White &amp; Case (2026); CHPC (2025)</li></ul>
+<p class="note">Many figures are approximate and drawn from trackers and press reports; some GPU counts come from promotional announcements. Details can change after the 14 September 2026 evidence cut-off. This site simplifies the report for learning, so please consult the full report for the complete reference list and caveats.</p>
+</section>
+<footer class="note">Educational summary. Not legal or policy advice.</footer>
+
+<script>
+const D={
+"South Africa":{g:1,live:"≈350",pipe:"≈475–500 total (≈185–300 near-term)",lv:350,pv:242,gpu:"Largest cluster: 400+ NVIDIA B300 GPUs at Digital Parks Africa; part of Cassava’s 3,000 Hopper GPUs spread across five countries.",sc:[1,"-","-","-","-"],txt:"Government supercomputing centres (CHPC, NICIS) could in future help monitor, but they are not regulators."},
+"Nigeria":{g:1,live:"≈65–86",pipe:"≈260–320+ to 2030/31",lv:75,pv:290,gpu:"Cassava GPU roll-out reaches Nigeria; country split not public.",sc:[0,"-","-",1,1],txt:"Draft AI strategy and code of practice exist, but nothing on compute. Data laws require 72-hour breach reporting."},
+"Kenya":{g:1,live:"≈25–30",pipe:"≈50–150 to ~2028",lv:27,pv:100,gpu:"No disclosed large clusters in the report.",sc:[0,"1/A","1/A","1/A","1/A"],txt:"No enacted AI-specific law as of mid-2026. A flagship government data centre plan excluded GPU clusters."},
+"Egypt":{g:1,live:"≈35–78",pipe:"≈180–254 to 2030/31",lv:56,pv:217,gpu:"Part of Cassava’s roll-out; a sovereign-AI project is planned from 20 MW up to 200 MW.",sc:[0,"-","-","1/A","1/A"],txt:"Focus is on capacity and investment; no public evidence of compute registries."},
+"Ethiopia":{g:1,live:"≈10",pipe:"≈70 to 2030 (plus a tracked 100 MW AI facility not yet fully operational)",lv:10,pv:70,gpu:"No public GPU counts.",sc:[0,"-","-",0,"A"],txt:"Oversight is limited to general ICT regulation and data protection."},
+"Rwanda":{g:2,live:"≈1",pipe:"≈5–7",lv:1,pv:6,gpu:"GPU availability not disclosed.",sc:[0,1,"-",1,"1/A"],txt:"A 2023 AI policy and a Responsible AI Office exist, but the policy is non-binding."},
+"Mauritius":{g:2,live:"5",pipe:"≈6 more (to 11 MW by 2030)",lv:5,pv:6,gpu:"NVIDIA H200 GPUs confirmed at Mauritius Telecom; B300s expected by end-2026.",sc:["1/A","1–2","0*","-","1–2"],txt:"Has a soft-law AI registry for sovereign AI inventories, but no legal duty to register GPUs."},
+"Ghana":{g:2,live:"≈3–5",pipe:"≈10–40",lv:4,pv:25,gpu:"No reliable GPU inventory published. A ≈USD 250M national AI computing centre is referenced in strategy documents.",sc:[0,"1/A","A","1/A","A"],txt:"A data protection bill with AI provisions is in draft, not enacted."},
+"Morocco":{g:2,live:"≈35 (one source) or 2.8 (another)",pipe:"≈1,050 design maximum (500 + 500 + 50 MW)",lv:35,pv:1050,gpu:"Blackwell GB200 GPUs are designed into the 500 MW Nouaceur campus; initial phases are far smaller (16–40 MW).",sc:["0/A","A","A","1–2","1–2"],txt:"No enacted AI statute as of late 2026; a national AI roadmap and draft agency are policy statements."},
+"Senegal":{g:2,live:"1.6",pipe:"≈7",lv:1.6,pv:7,gpu:"No dedicated GPU disclosures.",sc:[0,"A","A","1–2","1–2"],txt:"A national AI strategy exists; algorithmic impact assessment reforms were not enacted as of September 2026."}};
+const DOM=["Compute visibility","Model evaluation","Licensing","Incident reporting","Misuse prevention"];
+const MEAN={"0":"0: no meaningful capacity or mechanism identified.","1":"1: aspirational or adjacent capacity. Institutions that could play the role but are not yet operational in that area.","2":"2: partial operational capacity. Mechanisms exist but are limited in scope or enforcement.","A":"A: purely aspirational commitments without institutionalisation.","-":"Not scored in the source."};
+const cls=v=>v==="-"?"sn":(String(v)[0]==="0"?"s0":String(v)[0]==="A"?"sA":String(v)[0]==="2"?"s2":(String(v).includes("2")?"s2":"s1"));
+const $=s=>document.querySelector(s);
+// hero meters
+setTimeout(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),300);
+// theme
+$("#theme").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0d1a1c";r.dataset.theme=d?"light":"dark"};
+// explorer
+const chips=$("#chips");
+Object.keys(D).forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed","false");b.onclick=()=>show(n);chips.appendChild(b)});
+function show(n){const c=D[n];chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===n));
+$("#panel").innerHTML=`<h3>${n}</h3><div class="grid"><div><div class="big">${c.live} MW</div>live data centre IT load</div><div><div class="big" style="font-size:1.3rem">${c.pipe}</div>MW in pipeline</div></div><p><b>Chips:</b> ${c.gpu}</p><p><b>Oversight:</b> ${c.txt}</p><div class="row">${c.sc.map((v,i)=>`<span class="chip ${cls(v)}" style="cursor:default" title="${DOM[i]}">${DOM[i].split(" ")[0]} ${v==="-"?"n/a":v}</span>`).join("")}</div>`}
+show("South Africa");
+// bars
+function bars(g){$("#g1").setAttribute("aria-pressed",g===1);$("#g2").setAttribute("aria-pressed",g===2);
+const ks=Object.keys(D).filter(k=>D[k].g===g),mx=Math.max(...ks.map(k=>Math.max(D[k].lv,D[k].pv)));
+$("#bars").innerHTML=ks.map(k=>`<div class="bar"><span>${k}</span><div><div class="t" style="width:${Math.max(1.5,D[k].lv/mx*100)}%"></div><div class="t p" style="width:${Math.max(1.5,D[k].pv/mx*100)}%"></div><small>Live ${D[k].live} MW · Pipeline ${D[k].pipe}</small></div></div>`).join("");
+$("#barnote").textContent="Bar lengths use the midpoint of each reported range, so they are visual guides only. "+(g===2?"Morocco’s pipeline figure is a design maximum and dwarfs the others.":"South Africa’s bar shows the near-term pipeline midpoint.")}
+$("#g1").onclick=()=>bars(1);$("#g2").onclick=()=>bars(2);bars(1);
+// matrix
+$("#legend").innerHTML=["0","1","2","A"].map(k=>`<span class="chip ${cls(k)}" style="cursor:default">${k}</span>`).join("")+"<span class='note'>0 none · 1 adjacent · 2 partial · A aspirational</span>";
+$("#mx").innerHTML="<tr><th>Country</th>"+["Compute","Model eval.","Licensing","Incidents","Misuse"].map(x=>`<th>${x}</th>`).join("")+"</tr>"+Object.keys(D).map(k=>`<tr><td>${k}</td>${D[k].sc.map((v,i)=>`<td><button class="${cls(v)}" data-k="${k}" data-i="${i}" data-v="${v}" ${v==="-"?"disabled":""}>${v==="-"?"—":v}</button></td>`).join("")}</tr>`).join("");
+$("#mx").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v,m=MEAN[String(v)[0]==="1"||String(v)[0]==="0"||String(v)[0]==="A"?String(v)[0]:v]||"";
+$("#scoreinfo").textContent=`${b.dataset.k}, ${DOM[b.dataset.i]}: score ${v}. ${v.includes("–")?"A range from 1 (adjacent capacity) to 2 (partial operational capacity). ":""}${m}`};
+// slider
+const G=[3700,5400,7500,9500,12000];
+$("#sl").oninput=e=>{const y=+e.target.value;$("#yr").textContent=y;$("#gp").textContent=y===0?"≈3,400–4,000":"≈"+G[y].toLocaleString()+(y===4?"+":"");}
+// quiz
+const Q=[["What does “capacity” mean in this report?",["How much compute exists","Whether regulators can see compute","How many AI laws a country has"],0],["How many of the ten countries have a binding law requiring registration of large GPU clusters?",["Two","Five","None"],2],["Why is compute a useful thing to oversee?",["It is easier to count than the AI models themselves","It is cheap to build","It never changes"],0],["What does the report mean by saying compute is “unmeasured”?",["Regulators measure it every year","Much of the needed data is simply not public","It is too small to measure"],1],["Which country has publicly confirmed NVIDIA H200 GPUs, per the report?",["Rwanda","Mauritius","Senegal"],1]];
+let sc=0,ans=0;
+$("#quizbox").innerHTML=Q.map((q,i)=>`<div class="card q" data-i="${i}"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div>`).join("")+'<p class="big" id="res"></p>';
+$("#quizbox").onclick=e=>{const b=e.target.closest(".q button");if(!b)return;const c=b.closest(".q");if(c.dataset.done)return;c.dataset.done=1;const ok=+b.dataset.j===Q[c.dataset.i][2];b.classList.add(ok?"ok":"bad");if(!ok)c.querySelectorAll("button")[Q[c.dataset.i][2]].classList.add("ok");sc+=ok;ans++;if(ans===Q.length)$("#res").textContent=`You scored ${sc} of ${Q.length}.`}
+</script>
+</body>
+</html>
